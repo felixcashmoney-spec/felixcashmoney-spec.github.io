@@ -601,11 +601,11 @@ button.ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
   section.area.enter.from-right { --dx: 56px; } section.area.enter.from-left { --dx: -56px; }
   /* MacBook trackpad: the same glide, up or down, a little farther for the taller tab */
   section.area.enter.from-below { --dy: 72px; } section.area.enter.from-above { --dy: -72px; }
-  section.area.enter { animation: tab-in 700ms cubic-bezier(.18, 1, .04, 1) both; }
-  section.area.enter .tile-in { animation: tile-fade 720ms cubic-bezier(.25, .8, .25, 1) both, tile-rise 900ms cubic-bezier(.34, 1.36, .64, 1) both;
+  section.area.enter { animation: tab-in 350ms cubic-bezier(.18, 1, .04, 1) both; }
+  section.area.enter .tile-in { animation: tile-fade 360ms cubic-bezier(.25, .8, .25, 1) both, tile-rise 450ms cubic-bezier(.34, 1.36, .64, 1) both;
     animation-delay: var(--d, 0ms); transform-origin: 50% 100%; }
   @keyframes tab-in { from { transform: translate(var(--dx, 0), var(--dy, 0)); filter: blur(3px); } }
-  @keyframes tile-fade { from { opacity: 0; filter: blur(8px) saturate(.6); } }
+  @keyframes tile-fade { from { opacity: .4; filter: blur(8px) saturate(.6); } }
   @keyframes tile-rise { from { transform: translateY(18px) scale(.94); } }
   @keyframes rise { from { opacity: 0; transform: translateY(8px); } }
 }
@@ -698,7 +698,7 @@ button.ring:focus-visible { outline: 2px solid var(--accent); outline-offset: 2p
   #s-incidents #inc-history { flex: 1 0 220px; min-height: 220px; overflow: hidden; }
   #s-costs .two > .card { overflow: auto; }
 }
-/* Phone (Felix 01.11.): a smaller head, bigger tab targets, one day of the Sendeplan per screen width */
+/* Phone (Felix 01.11.): a smaller head, bigger tab targets, and a glimpse of the next Sendeplan day */
 /* Phone and tablet (Felix 06.11.): the brand scrolls away, then the tab bar stays at the top of the
    screen. --brand-h (set by the script at the end) is the part above the tabs; .stuck lifts the bar with a shadow. On desktop the page does not scroll, nothing changes. */
 @media (min-width: 1000px) and (min-height: 620px) and (max-height: 799px) {
@@ -1071,6 +1071,152 @@ a.bell { display: none; }
   #head-note { display: block; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 60vw; }
   section.area > .title { display: none !important; }
 }
+
+/* Mobile app navigation: keep destinations readable without relying on icons alone. */
+@media (max-width: 700px) {
+  .wrap { padding-bottom: calc(90px + env(safe-area-inset-bottom, 0px)); }
+  nav.jump a { min-height: 66px; flex-direction: column; gap: 2px; padding: 6px 0; font-size: 10px; line-height: 1.2; }
+  nav.jump svg { width: 23px; height: 23px; }
+  nav.jump .nl { display: block; }
+  nav.jump a[aria-current="page"] .nl { font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+  section.area { gap: 16px; }
+  .card { padding: 18px; }
+  .card.today { padding: 0; }
+  .small, #kpis-chan .kpi .from, #kpis-cost .kpi .from, .flow.board .dbody,
+  .flow.board .node summary small, .cmpbar .lbl, .inc .what span { font-size: .85rem; }
+  .today .label, .today .sub { font-size: .85rem; }
+  .today .sub { white-space: normal; }
+  .cmpbar { gap: 12px 16px; }
+}
+/* Operative views: clear grouping, visible selection and a consistent 8 px rhythm. */
+.today .val { font-size: 1.35rem; font-weight: 700; line-height: 1.2; }
+.today .label { font-weight: 600; }
+.today .sub { line-height: 1.4; }
+#o-night .nightcompact { display: grid; gap: 8px; }
+#o-night .nightcompact > :first-child { font-size: 1rem; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+#o-night .nightcompact > :not(:first-child) { color: var(--muted); }
+.daycol.is-tomorrow { border-color: var(--accent); }
+.daycol .dh .badge { background: var(--accent-soft); color: var(--accent-ink); border: 1px solid var(--accent-ink); }
+.seal { color: var(--accent-ink); }
+.bell-count { background: var(--bad-soft); color: var(--bad); border: 1px solid var(--bad); }
+.thumb { color: var(--ink); }
+.seg button[aria-pressed="true"], .tabs button[aria-pressed="true"],
+.channel-choices button[aria-pressed="true"], .days button[aria-pressed="true"] {
+  box-shadow: inset 0 -3px var(--accent-ink); font-weight: 700;
+}
+:is(button, a, summary, input, [tabindex]):focus-visible { outline: 3px solid var(--accent-ink); outline-offset: 3px; }
+.seg button:focus-visible, .tabs button:focus-visible { outline-offset: -3px; }
+#alerts-title { margin: 8px 0 0; }
+#inc-history { margin-top: 8px; }
+#o-flow .flowstamp { padding: 8px 0; border-bottom: 1px solid var(--line); }
+#p-night > .head, #p-repair > .head, #p-prod > .head { padding: 8px 0; }
+#kpis-cost .value, #kpis-chan .value { font-weight: 700; }
+.swipe-hint { display: none; }
+@media (max-width: 700px) {
+  .today.card { background: transparent; border: 0; box-shadow: none; gap: 8px; }
+  .today > div, .today > div + div, .today > div:nth-child(n+3) {
+    padding: 16px; border: 1px solid var(--line); border-radius: var(--r-tile); background: var(--panel);
+  }
+  .today .val { font-size: 1.3rem; white-space: normal; }
+  nav.jump a[aria-current="page"] { color: var(--accent-ink); }
+  #o-posts .npost .t { font-size: .95rem; }
+  #o-posts .npost .w { white-space: normal; font-size: .85rem; }
+  #s-plan .daycol { flex-basis: calc(100vw - 88px); padding: 16px; }
+  #s-plan .daycol .dh { padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+  #s-plan .daycol .wd { font-size: 1.1rem; font-weight: 700; }
+  #s-plan .plat, #s-plan .pcard { font-size: .9rem; }
+  .swipe-hint { display: block; color: var(--muted); font-size: .85rem; margin: 0; }
+  #s-compare .cmpbar { display: grid; gap: 8px; }
+  #s-compare .cmpbar .lbl:not(:first-child) { margin-top: 8px; }
+  #s-compare .seg { display: flex; width: 100%; }
+  #s-compare .seg button { flex: 1 1 auto; }
+  #channel-controls { gap: 8px; }
+  #kpis-chan, #kpis-cost { gap: 8px; }
+  #p-views .head, #s-costs .head { gap: 8px; }
+  #s-incidents .alerts { gap: 8px; }
+  #s-incidents .alerts .body, #s-incidents .alerts summary { padding: 12px 16px; }
+  #s-runs .flow.board .dgroups { gap: 16px; }
+  #s-runs .flow.board .node summary { padding-block: 12px; }
+}
+/* Layout contract: four-pixel spacing, readable labels and a single day per phone screen. */
+.card { padding: 16px; }
+.kpi, #kpis-chan .kpi, #kpis-cost .kpi, #s-overview .kpi { gap: 4px; }
+#kpis-chan .kpi .label, #kpis-cost .kpi .label { min-height: 48px; align-content: start; }
+#kpis-chan .kpi .value, #kpis-cost .kpi .value { min-height: 40px; }
+#kpis-chan .kpi .from, #kpis-cost .kpi .from { min-height: 48px; }
+.st, .ready-tag .st, .npost .w .st, .npost .thumb .tag, .latest .thumb .tag,
+.ring .mid small, .ring .note, .ring .mid .note, .chain .cn .s { font-size: .75rem; }
+.flow.board .dprog small { font-size: .75rem; }
+.pcard .thumb.slim { font-size: .75rem; }
+#views, #month, #spend { overflow: visible; }
+.seg, .tabs { padding: 4px; gap: 4px; }
+.tag, .st, .ready-tag .st, .npost .w .st, .npost .thumb .tag, .latest .thumb .tag { padding: 0 8px; }
+.days7 { gap: 4px; margin-top: 4px; }
+.tl { padding: 4px 4px 12px; }
+#s-plan .pcard .ttl, #s-overview .npost .t, #s-overview .latest .t, #s-channel .vcard .t {
+  display: block; max-height: none; overflow: visible; -webkit-line-clamp: unset;
+}
+#s-channel .vstats { overflow: visible; white-space: normal; flex-wrap: wrap; }
+#s-channel .vstats > span[title="Likes"], #s-channel .vstats > span:first-child svg { display: inline; }
+@media (max-width: 700px) {
+  .wrap { padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); }
+  nav.jump a { min-height: 52px; padding: 0; gap: 0; font-size: 0; }
+  nav.jump .nl { font-size: 0; }
+  nav.jump svg { width: 26px; height: 26px; }
+  #s-plan .daycol { flex-basis: calc(100% - 56px); }
+  #kpis-chan .kpi, #kpis-cost .kpi { padding: 16px; }
+}
+@media (min-width: 1000px) and (min-height: 620px) {
+  #kpis-chan .kpi .label, #kpis-cost .kpi .label { min-height: 32px; }
+  #kpis-chan .kpi .value, #kpis-cost .kpi .value { min-height: 36px; }
+  #kpis-chan .kpi .from, #kpis-cost .kpi .from { min-height: 32px; }
+  #s-overview .kpi { padding: 8px 16px; }
+  #s-overview .today > div { padding-block: 8px; gap: 4px; }
+  #s-overview .today .sub, #s-overview .kpi .from { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  #s-overview .today .val, #s-overview .today button.big-btn:not(.val), #kpis .value { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: anywhere; }
+  #s-overview .kpi .label > span:first-child { white-space: normal; overflow: visible; text-overflow: clip; }
+  #s-overview .today { grid-template-columns: 1.25fr .8fr 1.8fr 1fr; }
+  #kpis .label { min-height: 48px; align-content: start; }
+  #kpis .from { min-height: 3.6em; }
+  footer summary { white-space: normal; overflow: visible; text-overflow: clip; }
+  #s-overview .fresh, #o-rings .head .fresh, #o-latest .head .fresh,
+  #s-overview .npost .thumb.blank > span:not(.tag) { font-size: .75rem; }
+  #s-overview .kpi .label { flex-wrap: wrap; }
+  #o-posts > .nextposts, #o-latest > .latest, #o-rings > .rings { flex: 0 0 auto; min-height: max-content; }
+  #s-overview .nextposts { overflow: visible; grid-auto-rows: auto; }
+  #o-latest .latest { grid-template-rows: auto auto auto minmax(40px, auto); }
+  #o-rings .rings { container-type: normal; }
+  #o-rings .ring .dial { width: 80px; height: 80px; }
+  #o-rings.ringopen .ring[aria-expanded="true"] .dial { width: 160px; height: 160px; }
+  #o-rings.ringopen .ring[aria-expanded="false"] .dial { width: 80px; height: 80px; }
+  #o-rings .ring .mid .note { display: block; }
+  #kpis-chan { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  #s-channel.on { grid-template-rows: auto auto auto minmax(180px, 2fr) minmax(0, 1fr); }
+  #s-channel #p-vids { min-height: 0; }
+  #p-night > .head, #p-repair > .head, #p-prod > .head { min-height: 44px; flex: 0 0 44px; order: 0; }
+  #p-night::before, #p-repair::before { content: ""; flex: 0 0 44px; order: 1; }
+  #p-prod .days { min-height: 44px; order: 1; }
+  #p-night > .card, #p-repair > .card, #p-prod > .card { order: 2; }
+  #s-incidents.on { overflow: hidden; }
+  #s-incidents #alerts { flex: 0 1 auto; min-height: 0; overflow: auto; grid-auto-rows: max-content; }
+  #s-incidents #inc-history { flex: 1 1 0; min-height: 0; }
+  #s-incidents #inc-history .tbl { min-height: 0; overflow: auto; }
+  #o-rings .ring .mid small { display: block; font-size: .75rem; }
+}
+@media (min-width: 1000px) and (min-height: 620px) and (max-height: 780px) {
+  #s-overview .ovgrid { grid-template-rows: minmax(0, 1fr) minmax(96px, 1fr); }
+  #s-overview .ovgrid > .card { padding: 8px; gap: 4px; }
+  #o-latest .latest { grid-template-columns: 64px minmax(0, 1fr) auto; grid-template-rows: auto auto 16px; gap: 0 8px; }
+  #o-latest .latest .thumb { grid-area: 1 / 1 / 4 / 2; }
+  #o-latest .latest .t { grid-area: 1 / 2 / 2 / 4; }
+  #o-latest .latest .n { grid-area: 2 / 2; }
+  #o-latest .latest .w { grid-area: 2 / 3; }
+  #o-latest .latest .chartwrap { grid-area: 3 / 2 / 4 / 4; margin: 0; }
+  #o-rings .ring { grid-template-columns: 56px minmax(0, 1fr); gap: 4px; }
+  #o-rings .ring .dial { width: 56px; height: 56px; }
+  #o-rings .ring .mid b { font-size: .75rem; }
+  #o-rings .ring .name { overflow-wrap: anywhere; }
+}
 </style>
 </head>
 <body>
@@ -1080,7 +1226,7 @@ a.bell { display: none; }
   <nav class="jump" aria-label="Bereiche">
     <a href="#s-incidents" class="news"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9a6 6 0 0 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9"/><path d="M10.3 20a1.9 1.9 0 0 0 3.4 0"/></svg><span class="nl">Neuigkeiten</span><span class="nav-count" id="news-count" hidden></span></a>
     <span class="ng g1" aria-hidden="true">Betrieb</span><a href="#s-overview"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg><span class="nl">Übersicht</span></a><a href="#s-runs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/><path d="M8 4v4M16 10v4M10 16v4"/></svg><span class="nl">Läufe</span></a><a href="#s-plan"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16M8 14h3M8 17h7"/></svg><span class="nl">Sendeplan</span></a>
-    <span class="ng" aria-hidden="true">Auswertung</span><a href="#s-channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v15h16M8 15l4-5 4 2 4-6"/></svg><span class="nl">Kanal</span></a><a href="#s-compare"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="6" height="14" rx="1"/><rect x="14" y="5" width="6" height="14" rx="1"/></svg><span class="nl">Videovergleich</span></a><a href="#s-costs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span class="nl">Kosten</span></a>
+    <span class="ng" aria-hidden="true">Auswertung</span><a href="#s-channel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v15h16M8 15l4-5 4 2 4-6"/></svg><span class="nl">Kanal</span></a><a href="#s-compare" aria-label="Videovergleich"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="6" height="14" rx="1"/><rect x="14" y="5" width="6" height="14" rx="1"/></svg><span class="nl">Vergleich</span></a><a href="#s-costs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4h12v16l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/></svg><span class="nl">Kosten</span></a>
   </nav>
   </aside>
   <header class="top">
@@ -1194,6 +1340,7 @@ a.bell { display: none; }
       <div class="ends"><span>← <b>gepostet</b></span><span><b>geplant</b> →</span></div>
       <div class="tlnav"><button type="button" id="tl-prev" aria-label="Frühere Tage">‹</button><button type="button" id="tl-today">Heute</button><button type="button" id="tl-next" aria-label="Spätere Tage">›</button></div>
     </div>
+    <p class="swipe-hint">← Wischen für frühere und spätere Tage →</p>
     <div class="tl" id="tl" tabindex="0" aria-label="Sendeplan, waagerecht scrollen"><span class="empty">—</span></div>
   </section>
 
@@ -1273,7 +1420,8 @@ a.bell { display: none; }
       <div class="seg" id="inc-show" role="group" aria-label="Zeigen"><button type="button" data-s="open" aria-pressed="false">Aktiv</button><button type="button" data-s="done" aria-pressed="false">Behoben</button><button type="button" data-s="all" aria-pressed="true">Alle</button></div>
       <button type="button" id="inc-read" disabled>Als gelesen markieren</button>
     </div>
-    <ul class="alerts" id="alerts"></ul>
+    <h3 id="alerts-title">Aktive Meldungen</h3>
+    <ul class="alerts" id="alerts" aria-labelledby="alerts-title"></ul>
     <div class="card block pane" id="inc-history">
       <div class="head"><h3>Behoben</h3><span class="muted small">behoben = vom Reparaturlauf repariert, anders erledigt oder beim nächsten Lauf nicht mehr da · 60 Tage</span></div>
       <div class="tbl scroll"><table class="inc"><thead><tr><th></th><th>Störung</th><th>Seit</th><th>Behoben</th><th>Womit</th></tr></thead><tbody id="inc"></tbody></table></div>
@@ -1493,11 +1641,12 @@ a.bell { display: none; }
     });
     const alerts = allAlerts(), active = alerts.filter(a => a.level === "rot" || a.level === "gelb").length;
     const done = stored.filter(r => r.fixed_at).sort((a, b) => b.fixed_at.localeCompare(a.fixed_at));
-    $("inc-note").textContent = `${active} aktiv · ${done.length} behoben`;
+    $("inc-note").textContent = d ? `${active} aktiv · ${done.length} behoben` : ($("nodata").hidden ? "Meldungen werden geladen …" : "Meldungen fehlen: keine Daten");
     const show = state.incShow || "all", ul = $("alerts");
     ul.replaceChildren(...alerts.map(alertItem));
-    if (!alerts.length) ul.append(el("li", "muted", "Keine aktive Meldung."));
+    if (!alerts.length) ul.append(el("li", "muted", !d ? ($("nodata").hidden ? "Meldungen werden geladen …" : "Meldungen fehlen: keine Daten.") : "Keine aktive Meldung."));
     ul.hidden = show === "done";
+    $("alerts-title").hidden = ul.hidden;
     $("inc-history").hidden = show === "open";
     const tb = $("inc"); tb.replaceChildren(); requestAnimationFrame(fades);
     if (!done.length) { const tr = el("tr"), td = el("td", "muted", "Noch keine behobene Störung gespeichert."); td.colSpan = 5; tr.append(td); tb.append(tr); return; }
@@ -1578,7 +1727,7 @@ a.bell { display: none; }
     const links = el("div", "links");
     if (withProd) {
       const b = el("button", null, "Einzelschritte der Produktion"); b.type = "button";
-      b.addEventListener("click", (e) => { e.preventDefault(); state.prodDay = day; renderProdSteps(); showTab("s-runs"); $("h-prodsteps").scrollIntoView({ behavior: "smooth", block: "start" }); });
+      b.addEventListener("click", (e) => { e.preventDefault(); state.prodDay = day; renderProdSteps(); showTab("s-runs"); $("h-prodsteps").scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" }); });
       links.append(b);
     }
     box.append(links);
@@ -1686,7 +1835,7 @@ a.bell { display: none; }
     $("inc-show").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.s === "all")));
     state.openAlerts.add(a.area + "|" + a.text); render();
     const li = [...$("alerts").children].find(x => x.dataset.key === a.area + "|" + a.text);
-    if (li) li.scrollIntoView({ behavior: "smooth", block: "center" });
+    if (li) li.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
   }
 
   const TAB_STORE = "leitstand-tab";
@@ -1728,6 +1877,7 @@ a.bell { display: none; }
     syncHead();
     if (id === "s-overview") requestAnimationFrame(fitPosts);      // rendered while hidden: measure now that it shows
     requestAnimationFrame(() => document.querySelectorAll(`#${id} .scroll`).forEach(moreBelow));
+    requestAnimationFrame(fitChartLabels);
   }
 
   // dir: +1 swipe to the next tab (comes in from the right), -1 from the left, none = tap.
@@ -1750,13 +1900,13 @@ a.bell { display: none; }
     tiles.forEach(n => {
       const r = n.getBoundingClientRect(), x = Math.min(Math.max((r.left - box.left + r.width / 2) / w, 0), 1), y = Math.min(Math.max((r.top - box.top) / h, 0), 1.2);
       const across = dir > 0 ? 1 - x : x;   // the wave starts where the swipe came from
-      const d = vertical ? 100 + (dir < 0 ? 1.2 - y : y) * 380 + x * 140 : 120 + across * 260 + y * 320;
+      const d = vertical ? 50 + (dir < 0 ? 1.2 - y : y) * 190 + x * 70 : 60 + across * 130 + y * 160;
       n.classList.add("tile-in"); n.style.setProperty("--d", Math.round(d) + "ms");
     });
     void sec.offsetWidth;   // restart the animation when the same tab comes back quickly
     sec.classList.add("enter"); if (dir) sec.classList.add(vertical ? (dir > 0 ? "from-below" : "from-above") : (dir > 0 ? "from-right" : "from-left"));
     clearTimeout(sec.enterTimer);
-    sec.enterTimer = setTimeout(() => { sec.classList.remove(...ENTER); tiles.forEach(n => n.classList.remove("tile-in")); }, 1800);
+    sec.enterTimer = setTimeout(() => { sec.classList.remove(...ENTER); tiles.forEach(n => n.classList.remove("tile-in")); }, 900);
   }
 
   function channelGroups() {
@@ -1800,7 +1950,7 @@ a.bell { display: none; }
     if (!hourly && state.range === "48h") state.range = "30d";
     $("p-views").querySelectorAll(".tabs button").forEach(b => { b.disabled = b.dataset.r === "48h" && !hourly; b.title = b.disabled ? "Diese Quelle liefert keine stündlichen Werte" : ""; });
   }
-  function renderChannel() { renderChannelSelectors(); renderKpis(); renderViews(); renderVideoRow(); renderRank(); }
+  function renderChannel() { renderChannelSelectors(); renderKpis(); renderViews(); renderVideoRow(); renderRank(); requestAnimationFrame(fitChartLabels); }
 
   // ---------- live history helpers ----------
   const total = (p) => Object.values(p.v || {}).reduce((a, b) => a + b, 0);
@@ -1929,6 +2079,12 @@ a.bell { display: none; }
   }
 
   // ---------- render ----------
+  function fitChartLabels() {
+    for (const label of document.querySelectorAll("section.area.on :is(#views, #month, #spend) text")) {
+      const m = label.getScreenCTM(), scale = m && Math.hypot(m.a, m.b);
+      if (scale) label.style.fontSize = (12 / scale) + "px";
+    }
+  }
   function render() {
     const d = state.data;
     const alerts = allAlerts();
@@ -1971,6 +2127,7 @@ a.bell { display: none; }
       + (state.live ? ` YouTube-Zahlen live ${fmtTime(state.live.at)}: öffentliche Zahlen je Video, YouTube Studio zählt oft etwas früher.` : "");
     tick();
     requestAnimationFrame(() => document.querySelectorAll("section.area.on .scroll").forEach(moreBelow));
+    requestAnimationFrame(fitChartLabels);
     if (d && !state.introDone) {          // The overview enters once when data first arrives
       state.introDone = true; const on = document.querySelector("section.area.on"); if (on && !calm()) requestAnimationFrame(() => animateIn(on, 0));   // Bühne: first sight is the same wave as a tab change
     }
@@ -1987,7 +2144,7 @@ a.bell { display: none; }
       const b = el(key ? "button" : "div", "card kpi" + (key ? " pick" : ""));
       if (key) { b.type = "button"; b.title = "Im Diagramm unter „Kanal“ zeigen"; b.setAttribute("aria-pressed", String(state.kpi === key)); b.addEventListener("click", () => { if (!extra.channel) { state.accountId = "primary"; state.channelId = "youtube"; } state.kpi = key; renderChannel(); showTab("s-channel"); }); }
       const l = el("div", "label"); l.append(el("span", null, label)); if (delta) l.append(delta); if (extra.fresh) l.append(freshTag(extra.fresh));
-      const v = el("div", "value"), n = el("span", null, value); v.append(n); if (unit) v.append(el("small", null, " " + unit));
+      const v = el("div", "value"), n = el("span", null, value === "—" ? (!d && $("nodata").hidden ? "Lädt …" : "fehlt") : value); v.append(n); if (unit) v.append(el("small", null, " " + unit));
       if (typeof raw === "number") setNum(n, label, raw, fmt || int);
       b.append(l, v, el("div", "from", from || "")); if (extra.chart) b.append(extra.chart); else if (series) b.append(spark(series, color));
       box.append(b);
@@ -2017,8 +2174,8 @@ a.bell { display: none; }
       tracked ? "Nur Posts der vorhandenen Anbindung" : source, null, null, null);
     box = $("kpis-cost");
     const sd = (d && d.spend_days) || [];
-    const last7 = sd.slice(-7).reduce((a, r) => a + r.usd, 0), prev7 = sd.length >= 14 ? sd.slice(-14, -7).reduce((a, r) => a + r.usd, 0) : null;
-    card(null, "Claude-Kosten, 7 Tage", d ? eur(last7) : "—", "$", deltaBadge(last7, prev7, true), (prev7 != null ? `Vorwoche ${eur(prev7)} $ · ` : "") + "heute bis jetzt", sd.slice(-7).map(r => r.usd), "var(--warn-mark)", d ? last7 : null, eur);
+    const last7 = d && Array.isArray(d.spend_days) ? sd.slice(-7).reduce((a, r) => a + r.usd, 0) : null, prev7 = sd.length >= 14 ? sd.slice(-14, -7).reduce((a, r) => a + r.usd, 0) : null;
+    card(null, "Claude-Kosten, 7 Tage", last7 == null ? "—" : eur(last7), "$", deltaBadge(last7, prev7, true), (prev7 != null ? `Vorwoche ${eur(prev7)} $ · ` : "") + "heute bis jetzt", sd.slice(-7).map(r => r.usd), "var(--warn-mark)", last7, eur);
     // Kachelcheck 07.11.: use per night = how much the balance fell since the night before; a rise (monthly
     // reset, top-up) is no use and is skipped, so a reset inside the week no longer breaks the number
     const hist = ((d && d.history) || []).filter(h => typeof h.credits === "number").slice(0, 15).reverse();     // oldest first
@@ -2119,7 +2276,7 @@ a.bell { display: none; }
   // ---------- S8: only what Felix has to do himself ----------
   function renderNightCompact() {
     const box = $("night-compact"), d = state.data; box.replaceChildren();
-    if (!d) { box.append(el("span", "empty", "—")); return; }
+    if (!d) { box.append(el("span", "empty", $("nodata").hidden ? "Lädt …" : "Daten fehlen")); return; }
     const f = d.flow || {}, row = (k, v) => { const r = el("div", "small"); r.append(el("b", null, k + " "), el("span", null, v)); box.append(r); };
     const done = f.night && f.night.finished_at;
     row("Letzte Nacht:", f.day ? `${fmtDay(f.day)}, ${done ? "abgeschlossen" : "nicht abgeschlossen"}` : "fehlt (kein Bericht im Datenzweig)");
@@ -2138,7 +2295,7 @@ a.bell { display: none; }
     const todo = allAlerts().filter(a => !a.resolved && (a.repair_state === "schaden_bleibt" || (a.repair ? ["gemeldet", "eskaliert"].includes(a.repair.result) : a.level === "rot")));
     const t = $("t-todo"), sub = $("t-todo-sub");
     t.className = "val state " + (!state.data ? "" : todo.length ? (todo.some(a => a.level === "rot") ? "bad" : "warn") : "ok");
-    t.lastChild.textContent = !state.data ? "—" : todo.length ? (todo.length === 1 ? "1 Punkt" : `${todo.length} Punkte`) : "Nichts zu tun";
+    t.lastChild.textContent = !state.data ? ($("nodata").hidden ? "Lädt …" : "Daten fehlen") : todo.length ? (todo.length === 1 ? "1 Punkt" : `${todo.length} Punkte`) : "Nichts zu tun";
     const what = (a) => `${a.area}: ${(a.repair && a.repair.text) || a.text}`;
     sub.textContent = !state.data ? "" : todo.length ? what(todo[0]) : "läuft ohne dich";
     sub.title = todo.map(what).join("\n");
@@ -2172,7 +2329,7 @@ a.bell { display: none; }
       $("g-night-hint").textContent = fixed ? " · Störungen ▸" : " · Details ▸";
       $("g-night-btn").title = night.length && !open ? "Inzwischen erledigt, hält nichts auf. Details ansehen" : "Was ist passiert und wie schlimm? Antippen";
       $("g-night-sub").textContent = `Nacht vom ${fmtDay(st.day)}` + (st.started_at ? `, ${fmtTime(st.started_at)} bis ${st.finished_at ? fmtTime(st.finished_at).slice(-5) : "?"}` : "") + `, ${(st.steps || []).length} Schritte`;
-    }
+    } else { $("g-night").textContent = state.data ? "Letzte Nacht: Bericht fehlt" : ($("nodata").hidden ? "Lädt …" : "Daten fehlen"); $("g-night").style.color = ""; $("g-night-sub").textContent = ""; }
     const now = berlinParts(new Date());
     const next = berlinAt(now.hm < NIGHT_RUN ? now.day : dayShift(now.day, 1), NIGHT_START);
     $("cd-night").dataset.until = next.toISOString(); $("cd-night").title = `täglich ${NIGHT_START} Uhr, nächster ${fmtDay(berlinParts(next).day)}`;
@@ -2421,9 +2578,10 @@ a.bell { display: none; }
     r.querySelector("circle.arc").setAttribute("stroke-dashoffset", String(100 - Math.max(0, Math.min(100, pct || 0))));
   }
   function renderBudget() {
-    const b = state.data && state.data.budget; if (!b) return;
+    const b = state.data && state.data.budget;
+    if (!b) { $("g-spent").textContent = state.data ? "fehlt" : ($("nodata").hidden ? "Lädt …" : "fehlt"); $("g-limit").textContent = "fehlt"; $("g-budget-sub").textContent = ""; ring("r-budget", 0, ""); return; }
     $("g-month").textContent = b.month ? "Monat " + b.month.slice(5) + "/" + b.month.slice(0, 4) : "";
-    setNum($("g-spent"), "spent", b.spent_eur, (x) => Math.round(x).toLocaleString("de-DE") + " €"); $("g-limit").textContent = int(b.limit_eur);
+    setNum($("g-spent"), "spent", b.spent_eur, (x) => x == null ? "fehlt" : Math.round(x).toLocaleString("de-DE") + " €"); $("g-limit").textContent = b.limit_eur == null ? "fehlt" : int(b.limit_eur);
     const fc = Math.min(100, b.forecast_eur / b.limit_eur * 100);
     ring("r-budget", b.spent_eur / b.limit_eur * 100, b.forecast_eur > b.limit_eur ? "bad" : fc > 90 ? "warn" : "");
     // Phase 5 (05.11.): the API credit pays first; what it still holds is no real money and is shown as such
@@ -2435,9 +2593,9 @@ a.bell { display: none; }
     const b = state.data && state.data.budget;
     const total_ = (b && b.credits_total) || null;        // unknown stays unknown (no assumed 1.000)
     const left = b ? b.credits_left : null;
-    setNum($("g-credits"), "credits", left, int);
+    setNum($("g-credits"), "credits", left, (x) => x == null ? (!state.data && $("nodata").hidden ? "Lädt …" : "fehlt") : int(x));
     const pct = left == null || !total_ ? 0 : Math.max(0, Math.min(100, left / total_ * 100));
-    ring("r-credits", pct, pct < 10 ? "bad" : pct < 25 ? "warn" : "");
+    ring("r-credits", pct, left == null || !total_ ? "" : pct < 10 ? "bad" : pct < 25 ? "warn" : "");
     // Phase 5 (05.11.): say where the number is from and from when (budget.credits_at: "jetzt" or the stamp)
     const when = !b ? "" : b.credits_at === "jetzt" ? "gemessen beim Lauf" : b.credits_measured && b.credits_at ? `gemessen ${fmtTime(b.credits_at)}` : "geschätzt aus Aufträgen";
     if (b) $("g-credit-sub").textContent = `von ${int(total_)} · Stufe ${b.level} · ${when}`
@@ -2492,7 +2650,9 @@ a.bell { display: none; }
     return state.thumbs[(x.upload_id || (v && v.id)) ?? ""] || null;
   }
   function renderNextPosts() {
-    const d = state.data, box = $("nextposts"); if (!d) return;
+    const d = state.data, box = $("nextposts");
+    if (!d) { const message = $("nodata").hidden ? "Lädt …" : "Daten fehlen"; box.replaceChildren(el("span", "empty", message)); $("cd-post").textContent = message; $("cd-post-what").textContent = ""; $("cd-post-ready").replaceChildren(); delete $("cd-post").dataset.until; return; }
+    if (!Array.isArray(d.calendar)) { box.replaceChildren(el("span", "empty", "Sendeplan fehlt")); $("cd-post").textContent = "fehlt"; $("cd-post-what").textContent = "Sendeplan fehlt"; $("cd-post-ready").replaceChildren(); delete $("cd-post").dataset.until; return; }
     const now = Date.now(), list = [];
     for (const c of d.calendar || []) for (const x of c.items) {
       const at = berlinAt(c.day, x.time || "00:00");
@@ -2500,7 +2660,7 @@ a.bell { display: none; }
     }
     list.sort((a, b) => a.at - b.at);
     box.replaceChildren();
-    if (!list.length) { box.append(el("span", "empty", "Nichts geplant in den nächsten zwei Wochen.")); $("cd-post").textContent = "—"; $("cd-post-what").textContent = "Sendeplan leer"; return; }
+    if (!list.length) { box.append(el("span", "empty", "Nichts geplant in den nächsten zwei Wochen.")); $("cd-post").textContent = "Nichts geplant"; delete $("cd-post").dataset.until; $("cd-post-what").textContent = "Sendeplan leer"; $("cd-post-ready").replaceChildren(); return; }
     for (const x of list.slice(0, 6)) {
       const c = el("div", "npost"), th = el("div", "thumb"), pic = thumbFor(x);
       if (pic) for (const cls of ["fill", "fit"]) { const img = el("img", cls); img.alt = ""; img.src = pic; th.append(img); }
@@ -2800,16 +2960,17 @@ a.bell { display: none; }
   // ---------- Sendeplan: a timeline to slide through (Felix 31.10.) ----------
   function renderPlan() {
     const d = state.data, tl = $("tl"); if (!d || !d.calendar) return;
-    const today = berlinParts(new Date()).day, now = new Date();
+    const today = berlinParts(new Date()).day, tomorrow = dayShift(today, 1), now = new Date();
     const keep = tl.scrollLeft;
     const missed = new Set(missedPosts().map(x => x.day + x.platform + x.time + x.key));
     const vids = new Map((d.videos || []).flatMap(v => [["u" + v.id, v], ...(v.video_id ? [[v.platform + v.video_id, v]] : [])]));
     tl.replaceChildren();
     for (const c of d.calendar) {
-      const col = el("div", "daycol" + (c.day === today ? " is-today" : c.day < today ? " past" : ""));
+      const col = el("div", "daycol" + (c.day === today ? " is-today" : c.day === tomorrow ? " is-tomorrow" : c.day < today ? " past" : ""));
       col.dataset.day = c.day;
       const dh = el("div", "dh"); dh.append(el("span", "wd", WD[c.weekday]), el("span", "dt", `${c.day.slice(8, 10)}.${c.day.slice(5, 7)}.`));
       if (c.day === today) dh.append(el("span", "badge", "Heute"));
+      else if (c.day === tomorrow) dh.append(el("span", "badge", "Morgen"));
       const body = el("div", "body");
       for (const [plat, name] of [["youtube", "YouTube"], ["tiktok", "TikTok"]]) {
         body.append(el("div", "plat", name));
@@ -2848,7 +3009,7 @@ a.bell { display: none; }
     body.classList.toggle("more", body.scrollHeight - body.clientHeight - body.scrollTop > 2);
     if (!body.dataset.watch) { body.dataset.watch = "1"; body.addEventListener("scroll", () => moreBelow(body), { passive: true }); }
   }
-  window.addEventListener("resize", () => requestAnimationFrame(() => { fitPlan(); fitPosts(); fades(); }));
+  window.addEventListener("resize", () => requestAnimationFrame(() => { fitPlan(); fitPosts(); fades(); fitChartLabels(); }));
   // Felix 09.11.: the next posts fill their tile; as many as fit on the one-screen layout, else three
   function fitPosts() {
     const box = $("nextposts"); if (!box) return;
@@ -2896,12 +3057,12 @@ a.bell { display: none; }
   function planToToday(smooth) {
     const tl = $("tl"), col = tl.querySelector(".daycol.is-today") || tl.querySelector(".daycol:not(.past)");
     if (!col || !tl.offsetParent) return;                // tab not open: placed when it is shown
-    const prev = phone() ? null : col.previousElementSibling;     // phone: one day per screen, today first
+    const prev = phone() ? null : col.previousElementSibling;     // phone: today first
     tl.scrollTo({ left: (prev || col).offsetLeft - tl.offsetLeft - 2, behavior: smooth ? "smooth" : "instant" });
     state.planAt = true;
   }
   const phone = () => window.matchMedia && matchMedia("(max-width: 700px)").matches;
-  function planStep(dir) { const tl = $("tl"), col = tl.querySelector(".daycol"); if (col) tl.scrollBy({ left: dir * (phone() ? 1 : 3) * (col.offsetWidth + 14), behavior: "smooth" }); }
+  function planStep(dir) { const tl = $("tl"), col = tl.querySelector(".daycol"); if (col) tl.scrollBy({ left: dir * (phone() ? 1 : 3) * (col.offsetWidth + 16), behavior: calm() ? "auto" : "smooth" }); }
 
   // ---------- Videovergleich (Felix 31.10.) ----------
   const CMP_NAMES = { views: "Aufrufe", likes: "Likes", comments: "Kommentare", rate: "Like-Quote", factor: "Faktor" };
@@ -3020,7 +3181,7 @@ a.bell { display: none; }
     for (let v = 0; v <= top + 1e-9; v += step) {
       const y = H - B - (v / top) * (H - B - T);
       svg.append(sv("line", { x1: L, x2: W, y1: y, y2: y, stroke: "var(--line)", "stroke-width": 1 }));
-      svg.append(sv("text", { x: L - 4, y: y + 3, "text-anchor": "end" }, fmt ? fmt(v) : (v % 1 ? v.toFixed(1) : String(v))));
+      svg.append(sv("text", { x: L - (v === 0 ? 16 : 4), y: y + 3, "text-anchor": "end" }, fmt ? fmt(v) : (v % 1 ? v.toFixed(1) : String(v))));
     }
   }
   // F5: merged pull requests by Berlin day
@@ -3224,7 +3385,7 @@ a.bell { display: none; }
   $("to-plan").addEventListener("click", (e) => { e.preventDefault(); showTab("s-plan"); });
   $("to-compare").addEventListener("click", (e) => { e.preventDefault(); showTab("s-compare"); });
   setInterval(tick, 1000);
-  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { state.range = b.dataset.r; renderViews(); }));
+  document.querySelectorAll(".tabs button").forEach(b => b.addEventListener("click", () => { state.range = b.dataset.r; renderViews(); requestAnimationFrame(fitChartLabels); }));
   $("tl-prev").addEventListener("click", () => planStep(-1));
   $("tl-next").addEventListener("click", () => planStep(1));
   $("tl-today").addEventListener("click", () => planToToday(true));
@@ -3257,8 +3418,8 @@ a.bell { display: none; }
     if (id === "s-incidents" && $(id).classList.contains("on")) showTab(state.beforeNews && state.beforeNews !== id ? state.beforeNews : "s-overview");
     // Felix 08.11.: the open tab's icon again scrolls it back to the very top (page and inner lists)
     else if ($(id).classList.contains("on")) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
-      $(id).querySelectorAll(".scroll, .body").forEach(n => { if (n.scrollTop) n.scrollTo({ top: 0, behavior: "smooth" }); });
+      window.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" });
+      $(id).querySelectorAll(".scroll, .body").forEach(n => { if (n.scrollTop) n.scrollTo({ top: 0, behavior: calm() ? "auto" : "smooth" }); });
     } else showTab(id);
   }));
   let swipeStart = null;
@@ -3324,7 +3485,7 @@ a.bell { display: none; }
 
   // Smoke test (tests/test_leitstand.py, Phase 5): with window.LEITSTAND_TEST set, the page hands out
   // its state and render functions and starts no timers and no network.
-  if (window.LEITSTAND_TEST) { Object.assign(window.LEITSTAND_TEST, { state, render, renderIncidents, openNightAlert, renderProduction, renderProdSteps, swipeDirection, channelGroups, channelContext, renderChannel }); return; }
+  if (window.LEITSTAND_TEST) { Object.assign(window.LEITSTAND_TEST, { state, render, renderIncidents, openNightAlert, renderProduction, renderProdSteps, renderPlan, planStep, fitChartLabels, swipeDirection, channelGroups, channelContext, renderChannel }); return; }
   render();
   loadFiles();
   setInterval(render, 60000);   // time-based alerts move on while the page stays open
