@@ -1,19 +1,19 @@
 {
- "at": "2026-12-02T21:11:02Z",
+ "at": "2026-12-02T22:06:03Z",
  "channel": {
   "subscribers": 4,
-  "views": 9811,
+  "views": 9840,
   "videos": 50
  },
  "videos": {
   "EmLpV2XV39o": {
-   "views": 4,
-   "likes": 0,
+   "views": 30,
+   "likes": 1,
    "comments": 0,
    "published": "2026-12-02T18:15:08Z"
   },
   "g4oh6szvQkQ": {
-   "views": 1178,
+   "views": 1180,
    "likes": 7,
    "comments": 0,
    "published": "2026-12-01T20:30:25Z"
@@ -157,7 +157,7 @@
    "published": "2026-11-14T16:00:33Z"
   },
   "RPXcLoJnS6w": {
-   "views": 148,
+   "views": 149,
    "likes": 0,
    "comments": 1,
    "published": "2026-11-13T21:00:09Z"
