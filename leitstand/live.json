@@ -1,13 +1,19 @@
 {
- "at": "2026-12-05T20:11:02Z",
+ "at": "2026-12-05T21:11:02Z",
  "channel": {
   "subscribers": 4,
   "views": 9955,
-  "videos": 53
+  "videos": 54
  },
  "videos": {
+  "Ix4577ZY_zM": {
+   "views": 36,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-05T20:30:02Z"
+  },
   "35-c1V-uFb8": {
-   "views": 44,
+   "views": 48,
    "likes": 1,
    "comments": 0,
    "published": "2026-12-04T15:30:01Z"
@@ -181,7 +187,7 @@
    "published": "2026-11-13T21:00:09Z"
   },
   "HInQ5vlJW-w": {
-   "views": 616,
+   "views": 617,
    "likes": 5,
    "comments": 1,
    "published": "2026-11-13T16:00:19Z"
@@ -299,12 +305,6 @@
    "likes": 19,
    "comments": 0,
    "published": "2026-11-01T16:00:15Z"
-  },
-  "DAm9MsNszpU": {
-   "views": 124,
-   "likes": 3,
-   "comments": 0,
-   "published": "2026-10-31T16:00:37Z"
   }
  }
 }
