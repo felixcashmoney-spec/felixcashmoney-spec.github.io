@@ -1,11 +1,17 @@
 {
- "at": "2026-12-25T19:51:02Z",
+ "at": "2026-12-25T20:51:02Z",
  "channel": {
   "subscribers": 17,
-  "views": 23384,
-  "videos": 1
+  "views": 23481,
+  "videos": 2
  },
  "videos": {
+  "vqe012ktDRk": {
+   "views": 97,
+   "likes": 2,
+   "comments": 0,
+   "published": "2026-12-25T20:30:12Z"
+  },
   "fXsDu1u33sI": {
    "views": 23384,
    "likes": 430,
