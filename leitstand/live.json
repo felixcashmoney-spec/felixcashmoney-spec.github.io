@@ -1,11 +1,17 @@
 {
- "at": "2026-12-27T20:16:01Z",
+ "at": "2026-12-27T21:11:02Z",
  "channel": {
   "subscribers": 19,
-  "views": 25512,
-  "videos": 1
+  "views": 25513,
+  "videos": 3
  },
  "videos": {
+  "eCYUGcecbu8": {
+   "views": 1,
+   "likes": 0,
+   "comments": 0,
+   "published": "2026-12-27T20:30:26Z"
+  },
   "vqe012ktDRk": {
    "views": 1313,
    "likes": 9,
